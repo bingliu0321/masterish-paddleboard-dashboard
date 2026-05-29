@@ -2,15 +2,15 @@ import streamlit as st
 
 # 1. 页面基础配置（手机端自适应优化）
 st.set_page_config(
-    page_title="AI Paddle Coach",
+    page_title="Your Personal SUP Coach/你的私人桨板教练",
     page_icon="🏄‍♂️",
     layout="centered"
 )
 
 # 2. 炫酷的科技感标题
-st.title("🎯 AI Paddle Coach")
+st.title("🎯 Your Personal SUP Coach/你的私人桨板教练")
 st.subheader("Personalized Setup & Stability System")
-st.write("扫码/在线计算您的专属桨板气压与站位策略")
+st.write("Custom PSI & Stance Calculator | Scan or Click Here")
 st.markdown("---")
 
 # 3. 用户输入组件 (Q1 - Q3)
@@ -37,7 +37,7 @@ if st.button("🚀 生成我的专属数据支持方案 (Calculate)", type="prim
     # 基础气压
     base_psi = 12.0
 
-    # 体重修正
+    # 体重修正git add app.py
     if 60 < weight <= 80:
         base_psi += 1.0
     elif weight > 80:
@@ -79,7 +79,7 @@ if st.button("🚀 生成我的专属数据支持方案 (Calculate)", type="prim
     # 6. 私域埋点引流
     st.markdown("---")
     st.subheader("🎁 品牌私域专属福利")
-    email = st.text_input("输入您的 Email，免费激活 3 年超长质保并获取本地划桨路线图：")
+    email = st.text_input("输入您的 Email，免费激活 2 年超长质保并获取本地划桨路线图：")
     if st.button("激活质保 (Activate Warranty)"):
         if email:
             st.balloons()  # 炫酷的气球特效
