@@ -1,19 +1,39 @@
 import streamlit as st
 
-# 1. 页面基础配置（强制 centered 模式，手机端体验基石）
+# 1. 页面基础配置
 st.set_page_config(
     page_title="Your Personal SUP Coach",
     page_icon="🏄‍♂️",
     layout="centered"
 )
 
-# 2. 原生高颜值标题（顺应官方规则，确保文字永不消失）
-st.title("🎯 Your Personal SUP Coach")
+# 2. 注入针对手机优化的科技感样式
+st.markdown("""
+    <style>
+    .main {background-color: #0e1117;}
+    h1, h2, h3, label, p {color: #ffffff !important;}
+    .stSlider {
+        background-color: #1e293b;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+    div[role="radiogroup"] {
+        background-color: #1e293b;
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+# 3. 原生简洁标题
+st.title("Your Personal SUP Coach")
 st.caption("🚀 智能桨板平衡与安全站位仿真系统")
 st.markdown("---")
 
 # ================= 🎛️ 物理参数输入面板 =================
-st.subheader("🎛️ 物理参数输入 (Interactive Control)")
+st.subheader("🎛️ 物理参数输入 (Controls)")
 
 weight = st.slider("1. 您的体重 / Weight (kg)", min_value=30, max_value=150, value=75, step=1)
 
@@ -27,7 +47,7 @@ experience = st.radio(
     ("🔰 纯新手 (Beginner)", "🏄‍♂️ 老手/教练 (Pro)")
 )
 
-# ================= 🧠 核心数据驱动模型 =================
+# ================= 🧠 数据驱动核心算法 =================
 base_psi = 12.0
 if 60 < weight <= 80:
     base_psi += 1.0
@@ -41,36 +61,36 @@ need_guidance = weight > 85 or "Beginner" in experience or "Ocean" in water_type
 
 st.markdown("---")
 
-# ================= 🖥️ 实时平衡动态仿真（纯原生超清 SVG 技术） =================
+# ================= 🖥️ 实时仿真动态视觉区 =================
 st.subheader("🖥️ 实时平衡动态仿真 (Live View)")
 
-# 原生推荐气压显示
+# 推荐气压显示
 st.metric(label="推荐充气气压 (Recommended Pressure)", value=f"{base_psi} PSI")
 st.progress(float(base_psi / 15.0))
 
-# 数据驱动：根据条件计算双脚在画布（宽300，高220）中的左右位置
+# 核心联动：根据滑块和单选框，动态计算小人双脚的位置
 if need_guidance:
-    # 新手/恶劣环境：双脚大跨度张开，激活【新手站位引导系统】Line 2 到 Line 3 的大安全区
+    # 风险高，开启【新手站位引导】，双脚大跨度张开
     left_foot_x = 110
     right_foot_x = 190
-    safe_zone_width = 110  # 宽安全区
-    safe_zone_color = "#10b981"  # 智慧安全绿
+    safe_zone_width = 110
+    safe_zone_color = "#10b981"  # 安全绿
     safe_zone_opacity = "0.25"
-    status_text = "⚠️ 智能仿真提示：当前环境落水风险较高，已为您自动拓宽安全站位！"
+    status_text = "⚠️ 智能仿真提示：当前环境落水风险较高，系统已自动拓宽安全站位（Line 2-3 大跨步）"
     status_color = "#ff9800"
 else:
-    # 老手在平静水域：双脚自然并拢，标准 Line 2 舒适区
+    # 状态安全，双脚并拢靠在中心线
     left_foot_x = 132
     right_foot_x = 168
-    safe_zone_width = 50  # 窄安全区
+    safe_zone_width = 50
     safe_zone_color = "#3b82f6"  # 科技蓝
     safe_zone_opacity = "0.3"
-    status_text = "✅ 智能仿真提示：当前状态安全，保持标准并拢站姿。"
+    status_text = "✅ 智能仿真提示：当前状态安全，保持标准并拢窄站姿"
     status_color = "#4caf50"
 
-# 纯原生 SVG 绘图（无视任何服务器拦截，100% 秒开，带高级渐变和阴影）
+# 使用 HTML5 原生 SVG 绘图（0外部依赖，手机秒开，绝对不卡死）
 svg_html = f"""
-<div style="text-align: center; background-color: #111827; padding: 25px; border-radius: 16px; border: 2px solid #3b82f6; margin-bottom: 15px;">
+<div style="text-align: center; background-color: #111827; padding: 20px; border-radius: 16px; border: 2px solid #3b82f6; margin-bottom: 10px;">
     <svg width="100%" height="220" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
         <defs>
             <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -109,42 +129,28 @@ svg_html = f"""
 </div>
 """
 
-# 将 100% 绝对安全的矢量画布注入页面
+# 渲染图形
 st.components.v1.html(svg_html, height=235)
 
-# 动态状态文字提示
+# 动态状态提示
 st.markdown(
     f"<p style='text-align:center; color:{status_color}; font-weight:bold; font-size:0.95rem; margin-bottom:20px;'>{status_text}</p>",
     unsafe_allow_html=True)
 st.markdown("---")
 
-# ================= 💡 专属安全站位技术方案文案 =================
+# ================= 💡 专属建议与私域闭环 =================
 st.subheader("💡 专属安全站位技术方案")
-
 if need_guidance:
     st.markdown(f"""
     <div style="padding:15px; border-radius:12px; background-color:#1e293b; border-left:5px solid #f97316;">
         <h4 style="color:#f97316 !important; margin-top:0;">⚡ 智能站位核心建议：</h4>
-        <p style="font-size:0.9rem; margin-bottom:5px;">综合评估落水风险较高。<strong>强烈建议</strong>您参考上方仿真图，将双脚站在板面 <span style="color:#f97316; font-weight:bold;">【Newbie Standing Guidance System】</span> 的 <strong>Line 2 与 Line 3 之间</strong>（即上方绿色高亮大区域）。</p>
-        <p style="font-size:0.9rem; margin-bottom:0; color:#cbd5e1;"><b>💡 物理仿真反馈：</b>此时上方仿真模型的<span style="color:#ef4444; font-weight:bold;">红色双脚</span>已自动向外侧跨开。大跨度站姿可使物理浮力支撑面扩大 35%，有效对抗水流颠簸，<strong>降低 80% 的意外落水率</strong>。</p>
+        <p style="font-size:0.9rem;">综合评估落水风险较高。<strong>强烈建议</strong>您将双脚站在板面 <span style="color:#f97316; font-weight:bold;">【Newbie Standing Guidance System】</span> 的 <strong>Line 2 与 Line 3 之间</strong>。</p>
     </div>
     """, unsafe_allow_html=True)
 else:
     st.markdown(f"""
     <div style="padding:15px; border-radius:12px; background-color:#1e293b; border-left:5px solid #4caf50;">
         <h4 style="color:#4caf50 !important; margin-top:0;">✅ 平衡系统提示：</h4>
-        <p style="font-size:0.9rem; margin-bottom:0;">您的各项指标很完美，上方 3D 人偶已自动切回标准高效并拢站姿（蓝色窄区间内）。保持中心线（Line 2）高效站位即可。祝您划水愉快！</p>
+        <p style="font-size:0.9rem; margin-bottom:0;">您的各项指标很完美，保持中心线（Line 2）高效窄站姿即可。</p>
     </div>
     """, unsafe_allow_html=True)
-
-st.markdown("---")
-
-# ================= 🎁 私域质保闭环 =================
-st.subheader("🎁 品牌私域专属福利")
-email = st.text_input("输入您的 Email，免费激活 2 年超长质保并获取本地划桨路线图：")
-if st.button("激活质保 (Activate Warranty)", type="primary", use_container_width=True):
-    if email:
-        st.balloons()
-        st.success(f"🎉 激活成功！专属智能仿真指南已发送至您的邮箱：{email}")
-    else:
-        st.warning("请先输入正确的邮箱地址哦！")
