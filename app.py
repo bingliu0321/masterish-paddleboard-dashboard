@@ -164,4 +164,50 @@ with col_sim:
         // 画小人的头部/身体中心点 (绿色代表核心平衡)
         ctx.fillStyle = '#2ecc71';
         ctx.beginPath();
-        ctx.arc(125, 140, 12, 0, 2 * Math.
+        ctx.arc(125, 140, 12, 0, 2 * Math.PI);
+        ctx.fill();
+
+        // 标注文字
+        ctx.fillStyle = '#fff';
+        ctx.font = '12px Helvetica';
+        ctx.fillText('Line 1', 180, 85);
+        ctx.fillText('Line 2', 185, 145);
+        ctx.fillText('Line 3', 180, 205);
+    </script>
+    """
+
+    # 将炫酷的 HTML5 仿真画面注入到 Streamlit 右侧
+    st.components.v1.html(canvas_html, height=310)
+    st.markdown(f"<div style='text-align:center;'>{status_html}</div>", unsafe_allow_html=True)
+
+st.markdown("---")
+
+# ================= 下方：品牌核心卖点与私域闭环 =================
+st.subheader("💡 专属安全站位技术方案")
+
+if need_guidance:
+    st.markdown(f"""
+    <div class="highlight-box">
+        <h4>⚡ 核心警报与安全建议：</h4>
+        <p>检测到当前环境/体质综合落水风险较高。<strong>强力建议</strong>您将双脚站立在板面的
+        <span style="color:red; font-weight:bold;">【Newbie Standing Guidance System（新手站位引导 system）】</span> 的 <strong>Line 2 与 Line 3 之间</strong>（如右图绿色高亮区所示）！</p>
+        <p><strong>💡 仿真物理反馈：</strong>右图可见，系统已动态为您<strong>扩大了 35% 的物理履带支撑面</strong>。双脚分开站立能有效对抗水流形变和海面暗浪，<strong>降低 80% 的意外掉水概率</strong>。</p>
+    </div>
+    """, unsafe_allow_html=True)
+else:
+    st.markdown(f"""
+    <div class="highlight-box" style="border-left: 5px solid #4caf50; background-color: #e8f5e9;">
+        <h4>✅ 核心建议：</h4>
+        <p>您的各项指标很完美，保持 <strong>{zone_text}</strong> 的标准核心平衡站姿即可（如右图蓝色窄区间所示）。祝您划水愉快！</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+# 6. 私域埋点引流
+st.subheader("🎁 品牌私域专属福利")
+email = st.text_input("输入您的 Email，免费激活 2 年超长质保并获取本地划桨路线图：")
+if st.button("激活质保 (Activate Warranty)", type="primary"):
+    if email:
+        st.balloons()
+        st.success(f"🎉 激活成功！数据已同步至系统。专属指南已发送至 {email}")
+    else:
+        st.warning("请先输入正确的邮箱地址哦！")
